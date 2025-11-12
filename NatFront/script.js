@@ -2,23 +2,52 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ====== LÍNEAS TECNOLÓGICAS ======
   const contenidosLineas = {
-    materiales: `<h2>Materiales y Biotecnología</h2><p>Formación en biotecnología y ciencia de materiales.</p>`,
-    tics: `<h2>TIC's e Inteligencia Artificial</h2><p>Programación, AI y tecnologías de la información.</p>`,
-    diseno: `<h2>Diseño y Producto</h2><p>Diseño industrial, prototipado y creatividad.</p>`,
-    produccion: `<h2>Producción y Transformación</h2><p>Procesos de producción y optimización.</p>`
-  };
-  const cards = document.querySelectorAll('.card');
-  const detalleLinea = document.getElementById('detalle-linea');
-  if (cards && detalleLinea) {
-    cards.forEach(card => {
-      card.addEventListener('click', () => {
-        const linea = card.dataset.linea;
-        detalleLinea.innerHTML = contenidosLineas[linea] || '<p>Contenido no disponible.</p>';
-        detalleLinea.style.display = 'block';
-        detalleLinea.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-  }
+  materiales: `
+    <h2 class="linea-titulo">Materiales y Biotecnología</h2>
+    <p class="linea-descripcion">
+      Aquí exploramos el mundo microscópico y la ciencia que transforma materiales.
+      Aprendemos sobre cultivos, laboratorio, investigación y cómo la biotecnología ayuda
+      a solucionar problemas reales de nuestro entorno.
+    </p>
+  `,
+
+  tics: `
+    <h2 class="linea-titulo">TIC's e Inteligencia Artificial</h2>
+    <p class="linea-descripcion">
+      En esta línea trabajamos con programación, electrónica, robótica y herramientas digitales.
+      Creamos soluciones tecnológicas pensando en el futuro y en cómo la tecnología ayuda a las personas.
+    </p>
+  `,
+
+  diseno: `
+    <h2 class="linea-titulo">Diseño y Producto</h2>
+    <p class="linea-descripcion">
+      Aquí desarrollamos la creatividad, el diseño y la creación de objetos reales.
+      Desde bocetos y prototipos hasta productos funcionales hechos por los aprendices.
+    </p>
+  `,
+
+  produccion: `
+    <h2 class="linea-titulo">Producción y Transformación</h2>
+    <p class="linea-descripcion">
+      En esta línea aprendemos cómo se transforman los materiales para crear nuevos productos.
+      Trabajamos con herramientas reales y procesos industriales de forma segura y práctica.
+    </p>
+  `
+};
+
+// ====== MOSTRAR DESCRIPCIÓN DE LÍNEAS ======
+const cards = document.querySelectorAll('.card');
+const detalleLinea = document.getElementById('detalle-linea');
+
+cards.forEach(card => {
+  card.addEventListener('click', () => {
+    const linea = card.dataset.linea;
+    detalleLinea.innerHTML = contenidosLineas[linea] || '<p>No hay información disponible.</p>';
+    detalleLinea.style.display = 'block';
+  });
+});
+
 
   // ====== CAMBIO DE TEMA ======
   const themeToggle = document.getElementById("theme-toggle");

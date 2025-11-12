@@ -537,3 +537,66 @@ body.light-mode #calendarModal .modal-content {
   background: #fff;
   color: var(--text-dark);
 }
+
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  justify-items: center;
+  margin-top: 30px;
+}
+
+.card {
+  background: rgba(92,225,230,0.12);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  padding: 25px;
+  width: 230px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.35s;
+}
+
+.card:hover {
+  background: rgba(92,225,230,0.25);
+  transform: translateY(-6px);
+}
+
+.card span {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.icon-linea {
+  width: 60px;
+  height: 60px;
+}
+
+.linea-titulo {
+  color: var(--accent);
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.orientadora-card {
+  border: 2px solid var(--sena-green);
+  background: rgba(58, 169, 10, 0.1);
+  box-shadow: 0 0 10px rgba(58, 169, 10, 0.4);
+}
+
+.orientadora-card:hover {
+  background: rgba(58, 169, 10, 0.2);
+  transform: translateY(-6px);
+}
+
+/* Color del nombre de la línea o rol */
+.facilitadora-card h4:last-of-type,
+.orientadora-card h4:last-of-type {
+  color: var(--accent);
+  font-weight: 600;
+}
